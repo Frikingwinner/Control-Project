@@ -26,3 +26,18 @@ export function worldToScreen(v: View, x: number, y: number): { x: number; y: nu
 export function screenToWorld(v: View, sx: number, sy: number): { x: number; y: number } {
   return { x: (sx - v.ox) / v.scale, y: (v.oy - sy) / v.scale };
 }
+
+/**
+ * Canvas rotation (radians, canvas convention) that corresponds to a world
+ * angle θ. Derived from worldToScreen so the sign flip lives in one place.
+ */
+export function screenRotation(v: View, th: number): number {
+  const o = worldToScreen(v, 0, 0);
+  const p = worldToScreen(v, Math.cos(th), Math.sin(th));
+  return Math.atan2(p.y - o.y, p.x - o.x);
+}
+
+/** True if a positive (CCW) world rotation appears anticlockwise on the canvas. */
+export function worldCcwIsCanvasAnticlockwise(v: View): boolean {
+  return screenRotation(v, 0.1) < 0;
+}

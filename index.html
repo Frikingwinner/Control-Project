@@ -4,9 +4,86 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Slider on a Beam</title>
+    <meta
+      name="description"
+      content="Interactive simulator of a slider on a centre-pivoted beam: an open-loop unstable control plant. Compare the nonlinear and linearised models."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1320" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1320'/%3E%3Cpath d='M32 34 22 54h20z' fill='%233a4560'/%3E%3Crect x='6' y='28' width='52' height='7' rx='3.5' transform='rotate(-12 32 32)' fill='%23c9d2e6'/%3E%3Crect x='38' y='20' width='14' height='11' rx='3' transform='rotate(-12 32 32)' fill='%232dd4bf'/%3E%3C/svg%3E"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <a class="skip" href="#controls">Skip to controls</a>
+    <header class="topbar">
+      <div class="brand">
+        <h1>Slider on a Beam</h1>
+        <p class="sub">System 2 · Case 1 · open-loop unstable plant</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="copy-link">Copy link</button>
+        <button type="button" class="btn ghost" id="export-csv">Export CSV</button>
+        <button type="button" class="btn icon ghost" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"
+              />
+            </g>
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Simulation">
+        <div class="card scene-card">
+          <div class="scene-wrap" id="scene-wrap">
+            <canvas
+              id="scene"
+              role="img"
+              aria-label="Animated beam pivoted at its centre with a slider on it"
+            ></canvas>
+            <div class="scene-legend" aria-hidden="true">
+              <span><i class="dot nl"></i>nonlinear</span>
+              <span><i class="dot li"></i>linear (ghost)</span>
+            </div>
+            <div class="badges" id="badges" role="status" aria-live="polite"></div>
+            <p class="scene-hint" id="scene-hint">
+              Drag the slider to set r₀ · drag a beam end to set θ₀
+            </p>
+          </div>
+          <div class="playback" id="playback"></div>
+          <div class="readout" id="readout" aria-label="Live state read-out"></div>
+        </div>
+        <div class="card plots" id="plots"></div>
+      </section>
+
+      <aside class="panel" aria-label="Controls">
+        <div class="card controls" id="controls" tabindex="-1"></div>
+        <div class="card" id="info"></div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <p>
+        RK4, fixed step 1 ms, trajectory precomputed. The fall-off arc after the slider leaves the
+        beam is a visual effect only, not part of the model.
+      </p>
+      <p class="keys">
+        <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset · <kbd>←</kbd>/<kbd>→</kbd> step (<kbd
+          >Shift</kbd
+        >
+        for 50 ms)
+      </p>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
